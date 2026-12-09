@@ -60,7 +60,8 @@ export function load() {
     return s;
   } catch (e) { console.warn('load failed', e); return null; }
 }
-export function wipeSave() { localStorage.removeItem(SAVE_KEY); }
+export function wipeSave() { try { localStorage.removeItem(SAVE_KEY); } catch { /* storage unavailable */ } }
+export function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } }
 
 // ---- inventory ----
 export const has = (item, n = 1) => (game.state.inv[item] || 0) >= n;

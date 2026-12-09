@@ -84,7 +84,8 @@ export function showStartScreen(hasSave, onStart) {
   `, (c) => {
     c.querySelector('#m-continue')?.addEventListener('click', () => { closeModal(); onStart(false); });
     c.querySelector('#m-new').addEventListener('click', () => {
-      if (hasSave && !confirm('Start a new game? Your current save will be erased.')) return;
+      const btn = c.querySelector('#m-new');
+      if (hasSave && !btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Click again to erase your save'; btn.classList.add('red'); return; }
       const name = c.querySelector('#m-name').value.trim() || 'Player One';
       closeModal(); onStart(true, name);
     });
@@ -558,7 +559,10 @@ const ACTIONS = {
   mute: () => setMuted(!muted),
   save: () => { save(); toast('💾 Game saved'); },
   help: () => showHelp(),
-  reset: () => { if (confirm('Delete your save and start over?')) { wipeSave(); game.noSave = true; location.reload(); } },
+  reset: () => {
+    if (!ui.resetArmed) { ui.resetArmed = true; toast('Press "Delete save" again to confirm — this cannot be undone.', 'bad'); setTimeout(() => { ui.resetArmed = false; }, 5000); return; }
+    wipeSave(); game.noSave = true; location.reload();
+  },
 };
 
 // ------------------------------------------------------------------ init

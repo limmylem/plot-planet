@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import './style.css';
 import { game } from './game.js';
 import { DAY_LENGTH, STARTER, PLOT } from './config.js';
-import { newState, load, save, grantStarter, spend, canAfford, fmtMoney, addXp } from './state.js';
+import { newState, load, save, grantStarter, spend, canAfford, fmtMoney, addXp, wipeSave, hasSave as savedGameExists } from './state.js';
 import { buildWorld, updateWorld, world, refreshPlotVisuals, allPlotIds, plotCenter, plotAt, heightAt } from './world.js';
 import { initPlayer, updatePlayer, player, input, maxHp } from './player.js';
 import { spawnAllBuilds, updateBuilds, addBuildRecord, builder, tryPlace, tryDemolish, nearestBuildInteraction } from './builds.js';
@@ -279,9 +279,8 @@ function loop(ts) {
 }
 
 // show a pretty backdrop behind the title screen
-const hasSave = !!localStorage.getItem('plot-planet-save-v1');
 camera.position.set(60, 40, 90); camera.lookAt(0, 0, 0);
-showStartScreen(hasSave, (fresh, name) => {
-  if (fresh) localStorage.removeItem('plot-planet-save-v1');
+showStartScreen(savedGameExists(), (fresh, name) => {
+  if (fresh) wipeSave();
   start(fresh, name);
 });
