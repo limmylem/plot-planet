@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plot Planet</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="stats" class="panel">
+      <div class="row name-row"><span id="h-name">Player</span><span id="h-level" class="badge">Lv 1</span></div>
+      <div class="bar xp"><div id="h-xp"></div><span id="h-xp-t"></span></div>
+      <div class="bar hp"><div id="h-hp"></div><span id="h-hp-t"></span></div>
+      <div class="row money"><span id="h-money">$0</span><span id="h-plc" class="muted">0 PLC</span></div>
+      <div class="row muted small"><span id="h-day">Day 1</span><span id="h-biome">Greenhaven</span></div>
+    </div>
+    <div id="quest-tracker" class="panel"></div>
+    <div id="minimap-wrap" class="panel"><canvas id="minimap" width="170" height="170"></canvas></div>
+    <div id="toasts"></div>
+    <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="hotbar">
+      <div id="res"></div>
+      <div class="hot-buttons">
+        <button data-hot="build" title="Build mode">🔨<small>B</small></button>
+        <button data-hot="phone" title="Phone">📱<small>P</small></button>
+        <button data-hot="inv" title="Inventory">🎒<small>I</small></button>
+        <button data-hot="help" title="Controls">❔<small>H</small></button>
+      </div>
+    </div>
+    <div id="buildbar" class="panel hidden">
+      <div id="build-hint"></div>
+      <div id="build-cats"></div>
+      <div id="build-items"></div>
+    </div>
+    <div id="phone" class="hidden">
+      <div class="phone-top"><button id="phone-back">‹</button><span id="phone-title">Phone</span><button id="phone-close">✕</button></div>
+      <div id="phone-body"></div>
+    </div>
+    <div id="floaters"></div>
+    <div id="vignette"></div>
+  </div>
+
+  <div id="modal" class="hidden"><div id="modal-card" class="panel"></div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
